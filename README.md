@@ -1,6 +1,9 @@
 # Acoustic Camera
 
-https://github.com/user-attachments/assets/35040632-333c-4387-a5bf-bf2f547ff368
+https://github.com/user-attachments/assets/820a37a8-c6b5-411a-adc8-255d5e96b759
+
+
+https://github.com/user-attachments/assets/f55f0fbd-2fb5-4207-b284-d1a6283269af
 
 A real-time acoustic camera built around a 30-element MEMS microphone array and an FPGA beamformer. The FPGA extracts a single target frequency from every microphone, steers a 32×32 grid of look directions with a CORDIC-based phase rotator, and streams the resulting sound-power map out over UART to a Python viewer with either a plain live heatmap, or overlaid on a webcam feed. A physical switch flips the beamformer between a wide 180° field of view and a zoomed-in 60° view, another five switches set display gain (read back on the board's own 7-segment display), and holding spacebar in the camera overlay re-centers the heatmap on whatever's currently loudest.
 
