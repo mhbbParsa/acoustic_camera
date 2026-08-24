@@ -1,9 +1,7 @@
 # Acoustic Camera
 
-https://github.com/user-attachments/assets/820a37a8-c6b5-411a-adc8-255d5e96b759
-
-
-https://github.com/user-attachments/assets/f55f0fbd-2fb5-4207-b284-d1a6283269af
+![Camera demo](assets/demo_cam.webp)
+![Camera demo](assets/demo_heat.webp)
 
 A real-time acoustic camera built around a 30-element MEMS microphone array and an FPGA beamformer. The FPGA extracts a single target frequency from every microphone, steers a 32×32 grid of look directions with a CORDIC-based phase rotator, and streams the resulting sound-power map out over UART to a Python viewer with either a plain live heatmap, or overlaid on a webcam feed. A physical switch flips the beamformer between a wide 180° field of view and a zoomed-in 60° view, another five switches set display gain (read back on the board's own 7-segment display), and holding spacebar in the camera overlay re-centers the heatmap on whatever's currently loudest.
 
@@ -19,7 +17,7 @@ Curiosity about phased array radar antennas and electronic beam steering led me 
 | Frame rate to host | ≈60 fps (Goertzel-gated, comfortably clears the 2 Mbaud UART link) |
 | FPGA | Xilinx Artix-7 `xc7a35tcpg236-1` (Digilent Basys3) |
 
-![FPGA and PCB, physical setup](pics/fpga_and_pcb_front_physical.jpg)
+![FPGA and PCB, physical setup](assets/fpga_and_pcb_front_physical.jpg)
 *20 kHz source → 30-mic PCB → Pmod → Basys3 → USB → host PC live viewer.*
 
 ## How it works
@@ -76,7 +74,7 @@ python3 camera_overlay.py
 | `FPGA/` | Vivado 2025.2 project targeting a Digilent Basys3 (`xc7a35tcpg236-1`). SystemVerilog sources live in `acoustic_camera.srcs/sources_1/new/`, testbenches in `acoustic_camera.srcs/sim_1/new/`. |
 | `PCB/` | KiCad project for the 30-mic sensor board (SPH0641LU4H PDM MEMS microphones). |
 | `MATLAB/` | Floating-point beamforming simulation and mic-array coordinate generation used to derive the fixed-point constants in `beamformer.sv`. |
-| `pics/` | PCB photos/renders and simulated/measured beamformer output, at both FOV settings. |
+| `assets/` | PCB photos/renders and simulated/measured beamformer output, at both FOV settings. |
 | `live_heatmap.py`, `camera_overlay.py` | Live viewers for the UART pixel stream (see above). |
 
 ## FPGA modules
@@ -143,8 +141,8 @@ Three stages of validation, from the floating-point reference model down to the 
 
 | | 60° FOV | 180° FOV |
 |---|---|---|
-| Single source | ![single source, matlab, 60deg](pics/single_source_matlab_60deg.png) | ![single source, matlab, 180deg](pics/single_source_matlab_180deg.png) |
-| Double source | ![double source, matlab, 60deg](pics/double_source_matlab_60deg.png) | ![double source, matlab, 180deg](pics/double_source_matlab_180deg.png) |
+| Single source | ![single source, matlab, 60deg](assets/single_source_matlab_60deg.png) | ![single source, matlab, 180deg](assets/single_source_matlab_180deg.png) |
+| Double source | ![double source, matlab, 60deg](assets/double_source_matlab_60deg.png) | ![double source, matlab, 180deg](assets/double_source_matlab_180deg.png) |
 
 Double-source scenes are two equal-level 20 kHz sources, ~30° apart. In the 180° views, the region outside the unit circle (u²+v² > 1) is non-physical. Direction cosines beyond that boundary don't correspond to a real look angle, so ignore any energy shown in the corners.
 
@@ -152,21 +150,21 @@ Double-source scenes are two equal-level 20 kHz sources, ~30° apart. In the 180
 
 | 60° FOV | 180° FOV |
 |---|---|
-| ![Vivado simulation, 60deg](pics/beamform_sim_60deg.png) | ![Vivado simulation, 180deg](pics/beamform_sim_180deg.png) |
+| ![Vivado simulation, 60deg](assets/beamform_sim_60deg.png) | ![Vivado simulation, 180deg](assets/beamform_sim_180deg.png) |
 
 **3. Hardware (live capture)** — via `camera_overlay.py`, at 60° FOV, same two-equal-level-sources-~30°-apart setup as above:
 
 | Single source | Double source |
 |---|---|
-| ![single source, hardware result](pics/single_source_result_60deg.png) | ![double source, hardware result](pics/double_source_result_60deg.png) |
+| ![single source, hardware result](assets/single_source_result_60deg.png) | ![double source, hardware result](assets/double_source_result_60deg.png) |
 
 ## Hardware
 
 | PCB front (model) | PCB back (model) |
 |---|---|
-| ![PCB front, model](pics/pcb_front_model.png) | ![PCB back, model](pics/pcb_back_model.png) |
+| ![PCB front, model](assets/pcb_front_model.png) | ![PCB back, model](assets/pcb_back_model.png) |
 
-![PCB back, physical](pics/pcb_back_physical.jpg)
+![PCB back, physical](assets/pcb_back_physical.jpg)
 
 - 30x Knowles/CUI `SPH0641LU4H` PDM MEMS microphones on a Fermat-spiral array, laid out and placed programmatically via `PCB/script.py` (KiCad scripting console).
 - Sensor board connects to the Basys3 over the JA and JXADC Pmod headers (see `FPGA/acoustic_camera.srcs/constrs_1/new/acoustic_camera.xdc`).
